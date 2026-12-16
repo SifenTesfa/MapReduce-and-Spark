@@ -1,0 +1,3 @@
+family,candidate,threshold,total,fraud,tp,fp,tn,fn
+lr,lr_low_reg,0.33,89466,1252,290,187,88027,962
+rf,rf_deep,0.31,89466,1252,481,298,87916,771

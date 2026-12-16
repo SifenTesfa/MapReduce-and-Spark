@@ -1,0 +1,141 @@
+{
+  "seed": 42,
+  "selection": "maximize validation F1, then fewer FP, then higher threshold",
+  "recommended": "rf_deep",
+  "selected": {
+    "lr": {
+      "name": "lr_low_reg",
+      "family": "lr",
+      "features": "balance_free",
+      "fraction": 0.05,
+      "fraud_weight": 1.0,
+      "params": {
+        "regParam": 0.001
+      },
+      "eligible": true,
+      "classifier": "LogisticRegressionModel",
+      "training_total": 309210,
+      "training_fraud": 5781,
+      "training_legitimate": 303429,
+      "odds_factor": 0.049937082656240896,
+      "candidate": "lr_low_reg",
+      "threshold": 0.33,
+      "total": 191147,
+      "fraud": 1180,
+      "tp": 321,
+      "fp": 546,
+      "tn": 189421,
+      "fn": 859,
+      "accuracy": 0.9926496361439102,
+      "precision": 0.370242214532872,
+      "recall": 0.27203389830508473,
+      "f1": 0.3136297020029311,
+      "fraud_detection_rate": 0.27203389830508473,
+      "false_positive_rate": 0.0028741834108029288,
+      "roc_auc": 0.9272856378355815,
+      "pr_auc": 0.2323223409305146,
+      "brier": 0.005861036902931391,
+      "mean_score": 0.01608265698402101,
+      "base_rate": 0.006173259323975788,
+      "prior_adjusted_brier": 0.005948838489262635,
+      "prior_adjusted_mean": 0.0009773161657086272
+    },
+    "rf": {
+      "name": "rf_deep",
+      "family": "rf",
+      "features": "balance_free",
+      "fraction": 0.05,
+      "fraud_weight": 1.0,
+      "params": {
+        "numTrees": 20,
+        "maxDepth": 9
+      },
+      "eligible": true,
+      "classifier": "RandomForestClassificationModel",
+      "training_total": 309210,
+      "training_fraud": 5781,
+      "training_legitimate": 303429,
+      "odds_factor": 0.049937082656240896,
+      "candidate": "rf_deep",
+      "threshold": 0.31,
+      "total": 191147,
+      "fraud": 1180,
+      "tp": 536,
+      "fp": 682,
+      "tn": 189285,
+      "fn": 644,
+      "accuracy": 0.9930629306240747,
+      "precision": 0.4400656814449918,
+      "recall": 0.4542372881355932,
+      "f1": 0.4470391993327773,
+      "fraud_detection_rate": 0.4542372881355932,
+      "false_positive_rate": 0.0035900972274131825,
+      "roc_auc": 0.9468404525745908,
+      "pr_auc": 0.3747835598419494,
+      "brier": 0.0053302049557019575,
+      "mean_score": 0.01679324204913038,
+      "base_rate": 0.006173259323975788,
+      "prior_adjusted_brier": 0.005580331392328765,
+      "prior_adjusted_mean": 0.0012521659190787072
+    }
+  },
+  "feature_choices": {
+    "baseline": {
+      "log_amount": "log1p(greatest(amount, 0D))",
+      "log_oldbalanceOrg": "log1p(greatest(oldbalanceOrg, 0D))",
+      "log_oldbalanceDest": "log1p(greatest(oldbalanceDest, 0D))"
+    },
+    "balance_diagnostic": {
+      "log_amount": "log1p(greatest(amount, 0D))",
+      "log_oldbalanceOrg": "log1p(greatest(oldbalanceOrg, 0D))",
+      "log_oldbalanceDest": "log1p(greatest(oldbalanceDest, 0D))",
+      "origin_to_amount": "log1p(greatest(oldbalanceOrg, 0D) / greatest(amount, 1D))",
+      "amount_to_origin": "log1p(greatest(amount, 0D) / greatest(oldbalanceOrg, 1D))",
+      "amount_equals_origin": "IF(amount > 0 AND amount = oldbalanceOrg, 1D, 0D)",
+      "zero_origin": "IF(oldbalanceOrg = 0, 1D, 0D)",
+      "hour_sin": "sin(2D * pi() * pmod(step - 1, 24) / 24D)",
+      "hour_cos": "cos(2D * pi() * pmod(step - 1, 24) / 24D)"
+    },
+    "balance_free": {
+      "log_amount": "log1p(greatest(amount, 0D))",
+      "hour_sin": "sin(2D * pi() * pmod(step - 1, 24) / 24D)",
+      "hour_cos": "cos(2D * pi() * pmod(step - 1, 24) / 24D)"
+    },
+    "amount_only": {
+      "log_amount": "log1p(greatest(amount, 0D))"
+    }
+  },
+  "input_columns": [
+    "step",
+    "type",
+    "amount"
+  ],
+  "spark_version": "3.5.10",
+  "python_version": "3.9.6",
+  "spark_master": "local[2]",
+  "spark_shuffle_partitions": "8",
+  "spark_input_partitions": 4,
+  "splits": {
+    "train": {
+      "first_hour": 1,
+      "last_hour": 520,
+      "total": 6082007,
+      "fraud": 5781,
+      "legitimate": 6076226
+    },
+    "validation": {
+      "first_hour": 521,
+      "last_hour": 631,
+      "total": 191147,
+      "fraud": 1180,
+      "legitimate": 189967
+    },
+    "test": {
+      "first_hour": 632,
+      "last_hour": 743,
+      "total": 89466,
+      "fraud": 1252,
+      "legitimate": 88214
+    }
+  }
+}

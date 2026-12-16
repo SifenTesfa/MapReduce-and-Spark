@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.SQLTransformer","timestamp":1796023054813,"sparkVersion":"3.5.10","uid":"SQLTransformer_40a70b4ea38c","paramMap":{"statement":"SELECT *, log1p(greatest(amount, 0D)) AS log_amount, sin(2D * pi() * pmod(step - 1, 24) / 24D) AS hour_sin, cos(2D * pi() * pmod(step - 1, 24) / 24D) AS hour_cos FROM __THIS__"},"defaultParamMap":{}}

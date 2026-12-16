@@ -1,0 +1,17 @@
+{
+  "threshold": 0.4462947446202268,
+  "examples": {
+    "fraud": {
+      "step": 401,
+      "type": "CASH_OUT",
+      "amount": 1672570.76,
+      "verified_score": 0.8982983439676575
+    },
+    "legitimate": {
+      "step": 401,
+      "type": "CASH_IN",
+      "amount": 1451.49,
+      "verified_score": 0.01833714429993245
+    }
+  }
+}

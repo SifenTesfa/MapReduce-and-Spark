@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.VectorAssembler","timestamp":1796023055311,"sparkVersion":"3.5.10","uid":"VectorAssembler_202f796edcd3","paramMap":{"outputCol":"features","inputCols":["type_vector","log_amount","hour_sin","hour_cos"]},"defaultParamMap":{"outputCol":"VectorAssembler_202f796edcd3__output","handleInvalid":"error"}}

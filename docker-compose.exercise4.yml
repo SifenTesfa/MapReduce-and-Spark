@@ -1,0 +1,5 @@
+services:
+  nodemanager1:
+    environment:
+      # OpenJDK 8's default VFORK can hang while starting children under Rosetta.
+      JAVA_TOOL_OPTIONS: "-Djdk.lang.Process.launchMechanism=FORK"

@@ -1,0 +1,11 @@
+.venv/
+data/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.crc
+.env
+.env.*
+.streamlit/secrets.toml
+results/rf_fresh_holdout_*/
+results/rf_recall_64_*/

@@ -1,0 +1,56 @@
+{
+  "target_recall": 0.64,
+  "selection": "Fewest validation false alerts at or above target",
+  "winner": {
+    "model": "Random Forest, fraud weight 10",
+    "fraud_weight": 10,
+    "cutoff": 0.5163227421697048,
+    "total": 191147,
+    "fraud": 1180,
+    "tp": 757,
+    "fp": 5540,
+    "tn": 184427,
+    "fn": 423,
+    "accuracy": 0.9688041141111291,
+    "precision": 0.12021597586152136,
+    "recall": 0.6415254237288136,
+    "f1": 0.2024876287280995,
+    "fraud_detection_rate": 0.6415254237288136,
+    "false_positive_rate": 0.029162959882505907
+  },
+  "splits": {
+    "train": {
+      "first_hour": 1,
+      "last_hour": 520,
+      "total": 6082007,
+      "fraud": 5781,
+      "legitimate": 6076226
+    },
+    "validation": {
+      "first_hour": 521,
+      "last_hour": 631,
+      "total": 191147,
+      "fraud": 1180,
+      "legitimate": 189967
+    },
+    "test": {
+      "first_hour": 632,
+      "last_hour": 743,
+      "total": 89466,
+      "fraud": 1252,
+      "legitimate": 88214
+    }
+  },
+  "dataset_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "features": [
+    "step",
+    "type",
+    "amount"
+  ],
+  "forest_params": {
+    "numTrees": 20,
+    "maxDepth": 9
+  },
+  "legitimate_training_fraction": 0.05,
+  "spark": "3.5.10"
+}

@@ -1,0 +1,30 @@
+{
+  "split_counts": {
+    "train": {
+      "first_hour": 1,
+      "last_hour": 594,
+      "total": 6239040,
+      "fraud": 6559,
+      "legitimate": 6232481
+    },
+    "test": {
+      "first_hour": 595,
+      "last_hour": 743,
+      "total": 123580,
+      "fraud": 1654,
+      "legitimate": 121926
+    },
+    "sampled_train": {
+      "total": 317997,
+      "fraud": 6559,
+      "legitimate": 311438
+    }
+  },
+  "paired_scores": {
+    "paired_rows": 123580,
+    "different_labels": 850,
+    "different_scores": 123580,
+    "mean_absolute_score_difference": 0.013611814299207051,
+    "score_correlation": 0.7062103412373897
+  }
+}

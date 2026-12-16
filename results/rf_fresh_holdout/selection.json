@@ -1,0 +1,98 @@
+{
+  "target_recall": 0.64,
+  "validation_false_alert_limit": 41292,
+  "winner": {
+    "model": "Current forest (refit)",
+    "features": "balance_free",
+    "weight": 10,
+    "numTrees": 20,
+    "maxDepth": 9,
+    "cutoff": 0.4462947446202268,
+    "total": 1713380,
+    "fraud": 1076,
+    "tp": 689,
+    "fp": 46941,
+    "tn": 1665363,
+    "fn": 387,
+    "accuracy": 0.9723774060628699,
+    "precision": 0.014465672895234096,
+    "recall": 0.6403345724907064,
+    "f1": 0.028292202192748327,
+    "fraud_detection_rate": 0.6403345724907064,
+    "false_positive_rate": 0.027413940515235612
+  },
+  "budget_alternative": {
+    "model": "Amount patterns, weight 1",
+    "features": "amount_patterns",
+    "weight": 1,
+    "numTrees": 30,
+    "maxDepth": 11,
+    "policy": "Same false-alert limit",
+    "cutoff": 0.06915365565952619,
+    "total": 1713380,
+    "fraud": 1076,
+    "tp": 664,
+    "fp": 40768,
+    "tn": 1671536,
+    "fn": 412,
+    "accuracy": 0.975965635177252,
+    "precision": 0.016026259895732767,
+    "recall": 0.6171003717472119,
+    "f1": 0.031241178131175308,
+    "fraud_detection_rate": 0.6171003717472119,
+    "false_positive_rate": 0.023808856371298554
+  },
+  "protocol": "Chronological refit on PaySim hours 1\u2013300; test hours 401\u2013520 were excluded from this run's model and cutoff selection.",
+  "splits": {
+    "train": {
+      "first_hour": 1,
+      "last_hour": 300,
+      "total": 4073650,
+      "fraud": 3401,
+      "legitimate": 4070249
+    },
+    "validation": {
+      "first_hour": 301,
+      "last_hour": 400,
+      "total": 1713380,
+      "fraud": 1076,
+      "legitimate": 1712304
+    },
+    "sampled_train": {
+      "first_hour": 1,
+      "last_hour": 300,
+      "total": 206831,
+      "fraud": 3401,
+      "legitimate": 203430
+    },
+    "test": {
+      "first_hour": 401,
+      "last_hour": 520,
+      "total": 294977,
+      "fraud": 1304,
+      "legitimate": 293673
+    }
+  },
+  "plans": [
+    [
+      "Current cutoff",
+      "Current forest (refit)",
+      0.5163227421697048
+    ],
+    [
+      "Recall target",
+      "Current forest (refit)",
+      0.4462947446202268
+    ],
+    [
+      "Same false-alert limit",
+      "Current forest (refit)",
+      0.5201235107946083
+    ],
+    [
+      "Same false-alert limit",
+      "Amount patterns, weight 1",
+      0.06915365565952619
+    ]
+  ]
+}
