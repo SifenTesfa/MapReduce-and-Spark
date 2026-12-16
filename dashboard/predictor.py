@@ -43,6 +43,10 @@ class Predictor:
         model_path = directory / "pipeline_rf"
         if not model_path.is_dir():
             raise FileNotFoundError(f"Missing saved pipeline at {model_path}.")
+        if sys.platform == "linux":
+            from jdk4py import JAVA_HOME
+
+            os.environ["JAVA_HOME"] = str(JAVA_HOME)
         os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
         os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
         self.spark = (SparkSession.builder.master("local[2]").appName("PaySim dashboard")
