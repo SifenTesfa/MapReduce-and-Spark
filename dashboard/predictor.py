@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import sys
 from pathlib import Path
 from threading import Lock
 
@@ -43,8 +44,9 @@ class Predictor:
         if not model_path.is_dir():
             raise FileNotFoundError(f"Missing saved pipeline at {model_path}.")
         os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
+        os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
         self.spark = (SparkSession.builder.master("local[2]").appName("PaySim dashboard")
-                      .config("spark.driver.memory", "2g")
+                      .config("spark.driver.memory", "512m")
                       .config("spark.ui.enabled", "false")
                       .config("spark.ui.showConsoleProgress", "false").getOrCreate())
         self.spark.sparkContext.setLogLevel("ERROR")
